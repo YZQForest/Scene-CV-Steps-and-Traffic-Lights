@@ -9,6 +9,8 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
+from research.contract import check_signature, infer
+
 MODEL = Path(__file__).resolve().parent / "models/stepsignal-v5.1.onnx"
 DIGEST = "ad1fa2a6dbb8e94fad21d33164517555441dcd5659322ae123393b5daf9fb5df"
 SIGNALS = ("none", "red", "green", "uncertain")
@@ -51,21 +53,12 @@ class StepSignal:
         self.session = ort.InferenceSession(
             blob, sess_options=opts, providers=["CPUExecutionProvider"]
         )
-        inputs = [(p.name, p.type, p.shape) for p in self.session.get_inputs()]
-        outputs = [(p.name, p.type, p.shape) for p in self.session.get_outputs()]
-        if inputs != [("image", "tensor(uint8)", [1, 720, 1280, 3])] or outputs != [
-            ("signal", "tensor(int64)", [1]),
-            ("terrain", "tensor(int64)", [1]),
-        ]:
-            raise ValueError("Unexpected StepSignal I/O signature")
+        check_signature(self.session)
 
     def predict(self, rgb):
         """Return (signal, terrain). No value is a permission to cross."""
-        raw = self.session.run(["signal", "terrain"], {"image": prepare(rgb)})
-        signal, terrain = (int(v.item()) for v in raw)
-        if signal not in range(4) or terrain not in range(6):
-            raise ValueError("Invalid output")
-        return signal, terrain
+        raw = infer(self.session, prepare(rgb))
+        return int(raw[0][0]), int(raw[1][0])
 
 
 def main():

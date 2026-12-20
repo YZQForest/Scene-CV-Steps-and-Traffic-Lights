@@ -6,6 +6,7 @@ on:
     paths:
       - "models/*.onnx"
       - "stepsignal.py"
+      - "research/contract.py"
       - "requirements.txt"
       - ".github/workflows/smoke.yml"
 permissions:

@@ -9,6 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import onnxruntime as ort
+from contract import check_signature, infer
 
 TERRAIN_NAMES = {
     0: "unknown",
@@ -143,16 +144,9 @@ def eval_onnx_model(
     sess = ort.InferenceSession(str(onnx_path), sess_options=opts, providers=providers)
     active_provider = sess.get_providers()[0]
 
-    in0 = sess.get_inputs()[0]
-    outs = [(o.name, o.type, o.shape) for o in sess.get_outputs()]
-    contract_ok = (
-        in0.name == "image"
-        and in0.type == "tensor(uint8)"
-        and in0.shape == [1, 720, 1280, 3]
-        and outs
-        == [("signal", "tensor(int64)", [1]), ("terrain", "tensor(int64)", [1])]
-    )
-    _ = sess.run(None, {"image": np.zeros((1, 720, 1280, 3), dtype=np.uint8)})
+    check_signature(sess)
+    infer(sess, np.zeros((1, 720, 1280, 3), dtype=np.uint8))
+    contract_ok = True
 
     cpu_sess = ort.InferenceSession(
         str(onnx_path), sess_options=opts, providers=["CPUExecutionProvider"]
@@ -187,7 +181,7 @@ def eval_onnx_model(
             pic = cv2.imread(str(cache_root / r["image"]))
             if pic is None:
                 continue
-            sig_out, ter_out = sess.run(None, {"image": to_720p_rgb(pic)})
+            sig_out, ter_out = infer(sess, to_720p_rgb(pic))
             t_records.append(
                 {
                     "image": r["image"],
@@ -205,7 +199,7 @@ def eval_onnx_model(
                 continue
             pic = cv2.imread(str(cache_root / r["image"]))
             if pic is not None:
-                sig_out, ter_out = sess.run(None, {"image": to_720p_rgb(pic)})
+                sig_out, ter_out = infer(sess, to_720p_rgb(pic))
                 s_crop_records.append(
                     {
                         "image": r["image"],
@@ -224,7 +218,7 @@ def eval_onnx_model(
                 seen_full.add(full_rel)
                 fpic = cv2.imread(str(cache_root / full_rel))
                 if fpic is not None:
-                    sig_f, ter_f = sess.run(None, {"image": to_720p_rgb(fpic)})
+                    sig_f, ter_f = infer(sess, to_720p_rgb(fpic))
                     s_full_records.append(
                         {
                             "image": full_rel,
@@ -294,7 +288,7 @@ def eval_onnx_model(
 
     stress_res = []
     for tag, arr in stress_frames:
-        s_o, t_o = sess.run(None, {"image": arr})
+        s_o, t_o = infer(sess, arr)
         stress_res.append({"tag": tag, "signal": int(s_o[0]), "terrain": int(t_o[0])})
     report["open_set_stress"] = {
         "n": len(stress_res),

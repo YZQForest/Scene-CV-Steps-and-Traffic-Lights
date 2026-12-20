@@ -7,6 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
+from contract import check_signature, infer
 from torch import nn
 from torch.nn import functional as F
 
@@ -148,25 +149,13 @@ def export_fused(
         providers=["CPUExecutionProvider"],
     )
 
-    inputs = session.get_inputs()
-    if (
-        len(inputs) != 1
-        or inputs[0].name != "image"
-        or inputs[0].type != "tensor(uint8)"
-        or inputs[0].shape != [1, 720, 1280, 3]
-    ):
-        raise ValueError(f"输入规格异常: {[(i.name, i.type, i.shape) for i in inputs]}")
-    outputs = [(o.name, o.type, o.shape) for o in session.get_outputs()]
-    if outputs != [("signal", "tensor(int64)", [1]), ("terrain", "tensor(int64)", [1])]:
-        raise ValueError(f"输出规格异常: {outputs}")
+    check_signature(session)
 
     checks = []
 
     def _compare(tensor_uint8: torch.Tensor, tag: str):
         pt_out = [int(t.item()) for t in wrapper(tensor_uint8)]
-        ort_out = [
-            int(t.item()) for t in session.run(None, {"image": tensor_uint8.numpy()})
-        ]
+        ort_out = [int(t.item()) for t in infer(session, tensor_uint8.numpy())]
         checks.append({"sample": tag, "pytorch": pt_out, "onnx": ort_out})
         if (
             pt_out != ort_out

@@ -63,6 +63,8 @@ print(signal, terrain)
 | `signal` | int64 [1] | 0 无明确灯色响应 · 1 红 · 2 绿 · 3 冲突或不确定 |
 | `terrain` | int64 [1] | 0 未知 · 1 平地 · 2 上楼 · 3 下楼 · 4 上路缘 · 5 下路缘 |
 
+输出表中的形状为运行时形状。部分运行库会把 `terrain` 的静态维度显示为 `Castterrain_dim_0`，调用时仍需核对实际数组长度。
+
 单文件，固定输入，opset 17。无额外权重文件。SHA-256 见 [SHA256SUMS](SHA256SUMS)。
 
 ## 结果速览
