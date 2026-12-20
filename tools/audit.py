@@ -77,8 +77,8 @@ def audit_stairs(split, predictions, readouts):
 
 def audit_readme(summary, total, accepted, correct):
     readme = (ROOT / "README.md").read_text(encoding="utf8")
-    for path in ("docs/scene-cv.pdf", "assets/repository-tree.svg"):
-        require(f"]({path})" in readme and (ROOT / path).is_file(), path)
+    path = "docs/scene-cv.pdf"
+    require(f"]({path})" in readme and (ROOT / path).is_file(), path)
     table = {}
     for line in readme.splitlines():
         if line.startswith("|"):
@@ -104,7 +104,7 @@ def audit_readme(summary, total, accepted, correct):
     }
     for label, value in expected.items():
         require(table.get(label) == value, f"README {label}: expected {value}")
-    print("README results and document links OK")
+    print("README results and paper link OK")
 
 
 def main():

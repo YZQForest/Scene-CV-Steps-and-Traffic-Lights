@@ -12,7 +12,6 @@ on:
       - "results/**"
       - "README.md"
       - "docs/scene-cv.pdf"
-      - "assets/repository-tree.svg"
       - "stepsignal.py"
       - "research/contract.py"
       - "requirements.txt"

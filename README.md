@@ -1,7 +1,7 @@
 # Scene CV – Steps and Traffic Lights
 
 [![ONNX smoke](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/workflows/smoke.yml/badge.svg)](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/workflows/smoke.yml)
-[论文 PDF](docs/scene-cv.pdf) · [English](#english) · [核心创新点](#核心创新点) · [仓库文件树](#tree) · [下载 v5.1 ONNX](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [复现指南](#reproduce) · [结果速览](#结果速览)
+[论文 PDF](docs/scene-cv.pdf) · [English](#english) · [核心创新点](#核心创新点) · [下载 v5.1 ONNX](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [复现指南](#reproduce) · [结果速览](#结果速览)
 
 **单目街景中的行人灯色识别与地形方向判断** · 720p RGB 输入 · 单文件 ONNX · 5.41 MiB
 
@@ -109,15 +109,10 @@ flowchart LR
 
 验证原图中有 1 张标红、6 张标空的图被报绿。测试集相应计数为零，仍不足以证明真实街景中没有误绿。[论文表 2、表 3](docs/scene-cv.pdf) · [回放数据](results/benchmark.json)
 
-<a id="tree"></a>
-## 仓库文件树
-
-[![Scene CV 目录树，按功能标注每个文件的用途](assets/repository-tree.svg)](assets/repository-tree.svg)
-
-[正式模型](models/) · [推理入口](stepsignal.py) · [算法与训练](research/) · [数据索引](data/) · [实验记录](results/) · [复核工具](tools/) · [研究论文](docs/scene-cv.pdf)
-
 <a id="reproduce"></a>
 ## 复现指南
+
+[正式模型](models/) · [推理入口](stepsignal.py) · [算法与训练](research/) · [数据索引](data/) · [实验记录](results/) · [复核工具](tools/) · [研究论文](docs/scene-cv.pdf)
 
 | 目的 | 还需要什么 | 能核对什么 |
 |---|---|---|
@@ -139,11 +134,11 @@ cd Scene-CV-Steps-and-Traffic-Lights
 git rev-parse HEAD
 ```
 
-如需固定实验代码、论文和目录树，可在克隆时加 `--branch v5.1.4`，或直接下载[v5.1.4 源码 ZIP](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/tags/v5.1.4.zip)。记录源码提交号和 [ONNX 摘要](SHA256SUMS)。该标签与 v5.1.0 的模型字节相同。
+如需固定实验代码和论文版本，可在克隆时加 `--branch v5.1.4`，或直接下载[v5.1.4 源码 ZIP](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/tags/v5.1.4.zip)。记录源码提交号和 [ONNX 摘要](SHA256SUMS)。该标签与 v5.1.0 的模型字节相同。
 
 在 Linux 运行 `python3.12 tools/audit.py`，Windows 运行 `py -3.12 tools/audit.py`。
 
-核算工具只用标准库。它会核对 README 结果表、论文与目录树的文件入口。它检查 [SHA256SUMS](SHA256SUMS)，调用与数据准备共用的[清单构建逻辑](research/cohort.py)，校验基础图像框、两个阶段的划分、原图去重、历史排序和整数混淆矩阵。另外会联合 [103 条楼梯判向记录](results/stair_readouts.jsonl) 核算修正前后发生的方向变化。保存的地形分数可用于重新计算 AUC 并核对阈值和分差。关键行应为
+核算工具只用标准库。它会核对 README 结果表和论文链接，检查 [SHA256SUMS](SHA256SUMS)，调用与数据准备共用的[清单构建逻辑](research/cohort.py)，校验基础图像框、两个阶段的划分、原图去重、历史排序和整数混淆矩阵。另外会联合 [103 条楼梯判向记录](results/stair_readouts.jsonl) 核算修正前后发生的方向变化。保存的地形分数可用于重新计算 AUC 并核对阈值和分差。关键行应为
 
 ```text
 Index OK: stage A 880/212/177, stage B 572/278/256 (train/val/test)
