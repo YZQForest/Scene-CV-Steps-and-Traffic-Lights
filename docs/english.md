@@ -1,6 +1,6 @@
 # Scene CV – Steps and Traffic Lights
 
-[中文](../README.md) · [Single-file ONNX](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [Reproduction commands](reproduce.md) · [Licenses](../THIRD_PARTY.md)
+[中文](../README.md) · [Single-file ONNX](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [Reproduction commands](../README.md#reproduce) · [Licenses](../THIRD_PARTY.md)
 
 Scene CV extracts two independent observations from one RGB image. Three color-guided crops preserve small pedestrian lights. A full-frame view retains terrain context. All four views run through a shared detector in one ONNX call. A bounded logit correction and near/far pooled features target stair and curb direction. The decision layer can abstain. No component has been isolated in a controlled ablation here.
 
@@ -17,11 +17,11 @@ These are task-specific combinations of existing ideas. [Method and references](
 
 ### What the paired records show
 
-On the same 52 held-out stair images, the frozen heatmaps and the adjusted heatmaps are read at the same 0.45 threshold. Downstairs correct predictions rose from 8/15 to 12/15. Upstairs accuracy moved from 26/37 to 25/37, with three additional reversals. The 1,850-parameter correction head targets the positive region peak, the opposite direction peak and the 16 hardest background responses. These are paired observations from one trained model, not independent ablations of the losses. [Audit the saved predictions](results.md#stairs) or read the [design history](evolution.md).
+On the same 52 held-out stair images, the frozen heatmaps and the adjusted heatmaps are read at the same 0.45 threshold. Downstairs correct predictions rose from 8/15 to 12/15. Upstairs accuracy moved from 26/37 to 25/37, with three additional reversals. The 1,850-parameter correction head targets the positive region peak, the opposite direction peak and the 16 hardest background responses. These are paired observations from one trained model, not independent ablations of the losses. [Audit the saved predictions](results.md#stairs).
 
 ## Reproduction
 
-Download [the v5.1.3 source archive](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/tags/v5.1.3.zip) or clone the repo. The project was previously called StepSignal. The Python API and the original v5.1 ONNX filename and bytes are unchanged. Run from the repository root with Python 3.12 in a virtual environment.
+Download [the v5.1.3 source archive](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/tags/v5.1.3.zip) or clone the repo. Run from the repository root with Python 3.12 in a virtual environment.
 
 ```bash
 python tools/audit.py
@@ -44,4 +44,4 @@ The offline audit uses only standard Python and archived data. Replaying on actu
 
 [Archived ONNX evaluation](../results/benchmark.json) shows 77/131 terrain samples correct, 36 abstentions and 18 wrong decisions. Full-frame light recall was 36/52 red and 43/65 green on the historical test split. The light labels are crop-derived proxies. Seven validation frames labeled red or empty yielded green. Terrain directions for curbs come from semantic masks. These cohorts do not establish performance on an independent street navigation task.
 
-The [reproduction guide](reproduce.md) contains commands for fetching the two source archives, reconstructing the exact sample order with public SANPO frames, evaluating the graph and training on Linux CUDA. The original intermediate checkpoint is excluded. Retraining can produce different parameters. Use the pinned release to reproduce inference. GitHub Actions only checks loading and two synthetic inputs.
+The [reproduction guide](../README.md#reproduce) contains commands for fetching the two source archives, reconstructing the exact sample order with public SANPO frames, evaluating the graph and training on Linux CUDA. The original intermediate checkpoint is excluded. Retraining can produce different parameters. Use the pinned release to reproduce inference. GitHub Actions only checks loading and two synthetic inputs.

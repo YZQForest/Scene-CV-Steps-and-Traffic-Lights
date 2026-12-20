@@ -1,6 +1,6 @@
 # 评估记录与可复核结论
 
-[首页](../README.md) · [复现指南](reproduce.md) · [历史 ONNX 记录](../results/benchmark.json) · [训练历史](../results/history.jsonl)
+[首页](../README.md) · [复现指南](../README.md#reproduce) · [历史 ONNX 记录](../results/benchmark.json) · [训练历史](../results/history.jsonl)
 
 以下数字来自冻结版本的归档。可以用 `python tools/audit.py` 从公开的分数和计数重新计算。GitHub 的加载检查不参与统计。
 
