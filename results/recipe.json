@@ -1,0 +1,48 @@
+{
+  "architecture": "StepSignal-v5.1",
+  "device": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "seed": 42,
+  "epochs": 28,
+  "batch_size": 24,
+  "thresholds": {
+    "flat": 0.52,
+    "stairs_up": 0.44,
+    "stairs_down": 0.44,
+    "curb_up": 0.54,
+    "curb_down": 0.54
+  },
+  "margin": 0.11,
+  "delta_bound": 0.85,
+  "stair_spatial_weight": 0.5,
+  "stair_context_weight": 0.5,
+  "stair_spatial_gate": 0.34,
+  "flat_suppress_gate": 0.46,
+  "curb_flat_suppress_gate": 0.72,
+  "open_set_bg_ratio": 0.58,
+  "active_mask": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "present_classes": [
+    "flat",
+    "stairs_up",
+    "stairs_down",
+    "curb_up",
+    "curb_down"
+  ],
+  "missing_classes": [],
+  "train_counts": {
+    "flat": 200,
+    "stairs_up": 173,
+    "stairs_down": 98,
+    "curb_up": 47,
+    "curb_down": 54
+  },
+  "delta_28_warm_started": false,
+  "base_pt_sha256": "14f89a30d1f95c874a0267eda5962f7cc4248476b4617aafb8841e3142f20287",
+  "manifest_fused_sha256": "fee72e0da361dc4e5cb5859406cee6f07ff2b3a428cb7b9342f0ca7b9febac83"
+}
