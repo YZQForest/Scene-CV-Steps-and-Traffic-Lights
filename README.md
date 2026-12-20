@@ -1,7 +1,7 @@
 # Scene CV – Steps and Traffic Lights
 
 [![ONNX smoke](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/workflows/smoke.yml/badge.svg)](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/workflows/smoke.yml)
-[English](docs/english.md) · [核心创新点](#核心创新点) · [仓库文件树](#tree) · [下载 v5.1 ONNX](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [方法与公式](docs/method.md) · [复现指南](#reproduce) · [结果与局限](docs/results.md)
+[论文 PDF](docs/scene-cv.pdf) · [English](#english) · [核心创新点](#核心创新点) · [仓库文件树](#tree) · [下载 v5.1 ONNX](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [复现指南](#reproduce) · [结果速览](#结果速览)
 
 **单目街景中的行人灯色识别与地形方向判断** · 720p RGB 输入 · 单文件 ONNX · 5.41 MiB
 
@@ -9,6 +9,38 @@ Scene CV 研究一个尺度与方向同时变化的问题。识别远处的行�
 
 > [!WARNING]
 > 仅用于研究与演示。模型无法判断灯头对应哪条人行道，也不测量真实高差。绿灯和平地输出均不能作为通行指令。
+
+**研究论文**　[《Scene CV：单目街景中的行人灯色与步行地形方向识别》](docs/scene-cv.pdf) · [下载 PDF](https://raw.githubusercontent.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/main/docs/scene-cv.pdf)
+
+<a id="english"></a>
+<details>
+<summary>English overview and quick start</summary>
+
+Scene CV reads pedestrian signal colors and terrain direction from one RGB image. A shared detector processes the full frame and three color-guided crops. Only the full frame contributes to terrain decisions. The model cannot associate a signal with a crossing or establish that a path is safe.
+
+Run from the repository root in a Python 3.12 virtual environment.
+
+```bash
+python tools/audit.py
+python -m pip install -r requirements.txt
+python stepsignal.py --smoke
+python stepsignal.py street.jpg
+```
+
+Supply your own photo for the last command. The CLI converts and pads the image. Direct ONNX input is RGB uint8 `[1,720,1280,3]`. Each output is an int64 array of length one.
+
+| Code | Signal | Terrain |
+|---|---|---|
+| 0 | No clear response | Unknown |
+| 1 | Red | Flat |
+| 2 | Green | Stairs up |
+| 3 | Conflict or uncertainty | Stairs down |
+| 4 | — | Curb up |
+| 5 | — | Curb down |
+
+The [archived evaluation](results/benchmark.json) records 77 correct terrain decisions, 18 errors and 36 abstentions in 131 images. Light labels are crop-derived proxies. Seven validation frames labeled red or empty yielded green. [Reproduction instructions](#reproduce) cover data retrieval, replay and retraining. Retraining may yield different parameters.
+
+</details>
 
 ## 核心创新点
 
@@ -38,7 +70,7 @@ Scene CV 研究一个尺度与方向同时变化的问题。识别远处的行�
 | 有界残差修正后 | 25/37 | 12/15 | 5 | 10 |
 | 融合整图上下文后 | 26/37 | 12/15 | 5 | 9 |
 
-修正后有 4 张下楼图从拒判变为正确，同时新增了 3 次上楼报下楼。这是同一模型内部的配对观察，无法单独归因于某一项损失。可运行 `python tools/audit.py` 逐行核算。[查看样本变化](docs/results.md#stairs) · [公式、已有方法与消融方案](docs/method.md)
+修正后有 4 张下楼图从拒判变为正确，同时新增了 3 次上楼报下楼。这是同一模型内部的配对观察，无法单独归因于某一项损失。可运行 `python tools/audit.py` 逐行核算。[逐图记录](results/stair_readouts.jsonl) · [论文第 3.2 节](docs/scene-cv.pdf)
 
 该方法沿用 MobileNetV3、中心热图检测及借鉴 EfficientViM 的隐状态混合。StateMixer 没有实现标准 Mamba 的选择性扫描。
 
@@ -75,14 +107,14 @@ flowchart LR
 | 上路缘 / 下路缘正确数 | 8 / 14 · 5 / 15 | 语义掩码生成的弱标签 |
 | 原图红灯 / 绿灯召回 | 36 / 52 · 43 / 65 | 沿用局部窗口的代理标签 |
 
-验证原图中有 1 张标红、6 张标空的图被报绿。测试集相应计数为零，仍不足以证明真实街景中没有误绿。[完整混淆矩阵和评估口径](docs/results.md)
+验证原图中有 1 张标红、6 张标空的图被报绿。测试集相应计数为零，仍不足以证明真实街景中没有误绿。[论文表 2、表 3](docs/scene-cv.pdf) · [回放数据](results/benchmark.json)
 
 <a id="tree"></a>
 ## 仓库文件树
 
 [![Scene CV 目录树，按功能标注每个文件的用途](assets/repository-tree.svg)](assets/repository-tree.svg)
 
-[正式模型](models/) · [推理入口](stepsignal.py) · [算法与训练](research/) · [数据索引](data/) · [实验记录](results/) · [复核工具](tools/) · [研究文档](docs/)
+[正式模型](models/) · [推理入口](stepsignal.py) · [算法与训练](research/) · [数据索引](data/) · [实验记录](results/) · [复核工具](tools/) · [研究论文](docs/scene-cv.pdf)
 
 <a id="reproduce"></a>
 ## 复现指南
@@ -111,7 +143,7 @@ git rev-parse HEAD
 
 在 Linux 运行 `python3.12 tools/audit.py`，Windows 运行 `py -3.12 tools/audit.py`。
 
-核算工具只用标准库。它检查 [SHA256SUMS](SHA256SUMS)，调用与数据准备共用的[清单构建逻辑](research/cohort.py)，校验基础图像框、两个阶段的划分、原图去重、历史排序和整数混淆矩阵。另外会联合 [103 条楼梯判向记录](docs/results.md#stairs) 核算修正前后发生的方向变化。保存的地形分数可用于重新计算 AUC 并核对阈值和分差。关键行应为
+核算工具只用标准库。它检查 [SHA256SUMS](SHA256SUMS)，调用与数据准备共用的[清单构建逻辑](research/cohort.py)，校验基础图像框、两个阶段的划分、原图去重、历史排序和整数混淆矩阵。另外会联合 [103 条楼梯判向记录](results/stair_readouts.jsonl) 核算修正前后发生的方向变化。保存的地形分数可用于重新计算 AUC 并核对阈值和分差。关键行应为
 
 ```text
 Index OK: stage A 880/212/177, stage B 572/278/256 (train/val/test)
@@ -120,7 +152,7 @@ test saved scores: macro AUC 0.865660, argmax 87/131, accepted 97, correct 77
 test ONNX matrix: correct 77/131, when decided 77/95
 ```
 
-第二行末尾的 0 表示没有轮次达到选模规则中平地正确率 55% 的偏好，详见[选模说明](docs/results.md)。核算过程不调用模型。历史最终图只保存了汇总，新回放会保留逐图输出。
+第二行末尾的 0 表示没有轮次达到选模规则中平地正确率 55% 的偏好，详见[逐轮记录](results/history.jsonl)和[论文第 3.1 节](docs/scene-cv.pdf)。核算过程不调用模型。历史最终图只保存了汇总，新回放会保留逐图输出。
 
 <a id="quickstart"></a>
 ### 2. 运行正式权重

@@ -8,7 +8,7 @@
 <text x="462" y="45" fill="#182e4a" font-size="31" font-weight="700" text-anchor="start" >Scene CV</text>
 <text x="512" y="72" fill="#4d6279" font-size="17" font-weight="400" text-anchor="middle" >Steps and Traffic Lights</text>
 <rect x="429" y="86" width="166" height="34" rx="17" fill="#193553"/>
-<text x="512" y="109" fill="white" font-size="16" font-weight="600" text-anchor="middle" >main   ·   41 个文件</text>
+<text x="512" y="109" fill="white" font-size="16" font-weight="600" text-anchor="middle" >main   ·   39 个文件</text>
 <path d="M512 120V1191" fill="none" stroke="#b3c5da" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M512 156H460" fill="none" stroke="#006f70" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="512" cy="156" r="4" fill="#006f70"/>
@@ -199,168 +199,154 @@
 <circle cx="512" cy="156" r="4" fill="#97431a"/>
 <g transform="translate(546,141)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#97431a" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#97431a"/></g>
 <text x="592" y="162" fill="#97431a" font-size="20" font-weight="700" text-anchor="start" >docs/</text>
-<text x="990" y="162" fill="#97431a" font-size="16" font-weight="600" text-anchor="end" >研究文档 · 3</text>
+<text x="990" y="162" fill="#97431a" font-size="16" font-weight="600" text-anchor="end" >研究文档 · 1</text>
 <g stroke-opacity=".5">
-<path d="M564 170V263" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 170V185" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<g data-file="docs/method.md"><title>docs/method.md · 理论与公式</title><g stroke-opacity=".5">
+<g data-file="docs/scene-cv.pdf"><title>docs/scene-cv.pdf · 研究论文</title><g stroke-opacity=".5">
 <path d="M564 185q0 10 10 10h13" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <circle cx="587" cy="195" r="3.2" fill="#97431a"/>
-<text x="598" y="201" fill="#97431a" font-size="17" font-weight="700" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">method.md</text>
-<text x="990" y="201" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >理论与公式</text>
+<text x="598" y="201" fill="#97431a" font-size="17" font-weight="700" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">scene-cv.pdf</text>
+<text x="990" y="201" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >研究论文</text>
 </g>
-<g data-file="docs/results.md"><title>docs/results.md · 评估与局限</title><g stroke-opacity=".5">
-<path d="M564 224q0 10 10 10h13" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
-</g>
-<circle cx="587" cy="234" r="3.2" fill="#97431a"/>
-<text x="598" y="240" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">results.md</text>
-<text x="990" y="240" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >评估与局限</text>
-</g>
-<g data-file="docs/english.md"><title>docs/english.md · 英文说明</title><g stroke-opacity=".5">
-<path d="M564 263q0 10 10 10h13" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
-</g>
-<circle cx="587" cy="273" r="3.2" fill="#97431a"/>
-<text x="598" y="279" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">english.md</text>
-<text x="990" y="279" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >英文说明</text>
-</g>
-<path d="M512 335H564" fill="none" stroke="#8e395c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="512" cy="335" r="4" fill="#8e395c"/>
-<g transform="translate(546,320)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#8e395c" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#8e395c"/></g>
-<text x="592" y="341" fill="#8e395c" font-size="20" font-weight="700" text-anchor="start" >data/</text>
-<text x="990" y="341" fill="#8e395c" font-size="16" font-weight="600" text-anchor="end" >数据索引 · 2</text>
+<path d="M512 270H564" fill="none" stroke="#8e395c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="512" cy="270" r="4" fill="#8e395c"/>
+<g transform="translate(546,255)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#8e395c" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#8e395c"/></g>
+<text x="592" y="276" fill="#8e395c" font-size="20" font-weight="700" text-anchor="start" >data/</text>
+<text x="990" y="276" fill="#8e395c" font-size="16" font-weight="600" text-anchor="end" >数据索引 · 2</text>
 <g stroke-opacity=".5">
-<path d="M564 349V403" fill="none" stroke="#8e395c" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 284V338" fill="none" stroke="#8e395c" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g data-file="data/sources.jsonl"><title>data/sources.jsonl · 1,269 条来源</title><g stroke-opacity=".5">
-<path d="M564 364q0 10 10 10h13" fill="none" stroke="#8e395c" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 299q0 10 10 10h13" fill="none" stroke="#8e395c" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="374" r="3.2" fill="#8e395c"/>
-<text x="598" y="380" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">sources.jsonl</text>
-<text x="990" y="380" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >1,269 条来源</text>
+<circle cx="587" cy="309" r="3.2" fill="#8e395c"/>
+<text x="598" y="315" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">sources.jsonl</text>
+<text x="990" y="315" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >1,269 条来源</text>
 </g>
 <g data-file="data/selection.jsonl"><title>data/selection.jsonl · 1,106 条选样</title><g stroke-opacity=".5">
-<path d="M564 403q0 10 10 10h13" fill="none" stroke="#8e395c" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 338q0 10 10 10h13" fill="none" stroke="#8e395c" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="413" r="3.2" fill="#8e395c"/>
-<text x="598" y="419" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">selection.jsonl</text>
-<text x="990" y="419" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >1,106 条选样</text>
+<circle cx="587" cy="348" r="3.2" fill="#8e395c"/>
+<text x="598" y="354" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">selection.jsonl</text>
+<text x="990" y="354" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >1,106 条选样</text>
 </g>
-<path d="M512 475H564" fill="none" stroke="#006f70" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="512" cy="475" r="4" fill="#006f70"/>
-<g transform="translate(546,460)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#006f70" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#006f70"/></g>
-<text x="592" y="481" fill="#006f70" font-size="20" font-weight="700" text-anchor="start" >results/</text>
-<text x="990" y="481" fill="#006f70" font-size="16" font-weight="600" text-anchor="end" >实验记录 · 6</text>
+<path d="M512 423H564" fill="none" stroke="#006f70" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="512" cy="423" r="4" fill="#006f70"/>
+<g transform="translate(546,408)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#006f70" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#006f70"/></g>
+<text x="592" y="429" fill="#006f70" font-size="20" font-weight="700" text-anchor="start" >results/</text>
+<text x="990" y="429" fill="#006f70" font-size="16" font-weight="600" text-anchor="end" >实验记录 · 6</text>
 <g stroke-opacity=".5">
-<path d="M564 489V699" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 437V647" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g data-file="results/recipe.json"><title>results/recipe.json · 训练配置</title><g stroke-opacity=".5">
-<path d="M564 504q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 452q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="514" r="3.2" fill="#006f70"/>
-<text x="598" y="520" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">recipe.json</text>
-<text x="990" y="520" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >训练配置</text>
+<circle cx="587" cy="462" r="3.2" fill="#006f70"/>
+<text x="598" y="468" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">recipe.json</text>
+<text x="990" y="468" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >训练配置</text>
 </g>
 <g data-file="results/history.jsonl"><title>results/history.jsonl · 28 轮历史</title><g stroke-opacity=".5">
-<path d="M564 543q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 491q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="553" r="3.2" fill="#006f70"/>
-<text x="598" y="559" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">history.jsonl</text>
-<text x="990" y="559" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >28 轮历史</text>
+<circle cx="587" cy="501" r="3.2" fill="#006f70"/>
+<text x="598" y="507" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">history.jsonl</text>
+<text x="990" y="507" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >28 轮历史</text>
 </g>
 <g data-file="results/val.jsonl"><title>results/val.jsonl · 验证集分数</title><g stroke-opacity=".5">
-<path d="M564 582q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 530q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="592" r="3.2" fill="#006f70"/>
-<text x="598" y="598" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">val.jsonl</text>
-<text x="990" y="598" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >验证集分数</text>
+<circle cx="587" cy="540" r="3.2" fill="#006f70"/>
+<text x="598" y="546" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">val.jsonl</text>
+<text x="990" y="546" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >验证集分数</text>
 </g>
 <g data-file="results/test.jsonl"><title>results/test.jsonl · 测试集分数</title><g stroke-opacity=".5">
-<path d="M564 621q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 569q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="631" r="3.2" fill="#006f70"/>
-<text x="598" y="637" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">test.jsonl</text>
-<text x="990" y="637" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >测试集分数</text>
+<circle cx="587" cy="579" r="3.2" fill="#006f70"/>
+<text x="598" y="585" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">test.jsonl</text>
+<text x="990" y="585" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >测试集分数</text>
 </g>
 <g data-file="results/stair_readouts.jsonl"><title>results/stair_readouts.jsonl · 楼梯配对记录</title><g stroke-opacity=".5">
-<path d="M564 660q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 608q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="670" r="3.2" fill="#006f70"/>
-<text x="598" y="676" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">stair_readouts.jsonl</text>
-<text x="990" y="676" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >楼梯配对记录</text>
+<circle cx="587" cy="618" r="3.2" fill="#006f70"/>
+<text x="598" y="624" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">stair_readouts.jsonl</text>
+<text x="990" y="624" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >楼梯配对记录</text>
 </g>
 <g data-file="results/benchmark.json"><title>results/benchmark.json · 最终模型指标</title><g stroke-opacity=".5">
-<path d="M564 699q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 647q0 10 10 10h13" fill="none" stroke="#006f70" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="709" r="3.2" fill="#006f70"/>
-<text x="598" y="715" fill="#006f70" font-size="17" font-weight="700" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">benchmark.json</text>
-<text x="990" y="715" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >最终模型指标</text>
+<circle cx="587" cy="657" r="3.2" fill="#006f70"/>
+<text x="598" y="663" fill="#006f70" font-size="17" font-weight="700" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">benchmark.json</text>
+<text x="990" y="663" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >最终模型指标</text>
 </g>
-<path d="M512 771H564" fill="none" stroke="#97431a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="512" cy="771" r="4" fill="#97431a"/>
-<g transform="translate(546,756)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#97431a" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#97431a"/></g>
-<text x="592" y="777" fill="#97431a" font-size="20" font-weight="700" text-anchor="start" >assets/</text>
-<text x="990" y="777" fill="#97431a" font-size="16" font-weight="600" text-anchor="end" >项目插图 · 1</text>
+<path d="M512 732H564" fill="none" stroke="#97431a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="512" cy="732" r="4" fill="#97431a"/>
+<g transform="translate(546,717)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#97431a" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#97431a"/></g>
+<text x="592" y="738" fill="#97431a" font-size="20" font-weight="700" text-anchor="start" >assets/</text>
+<text x="990" y="738" fill="#97431a" font-size="16" font-weight="600" text-anchor="end" >项目插图 · 1</text>
 <g stroke-opacity=".5">
-<path d="M564 785V800" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 746V761" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g data-file="assets/repository-tree.svg"><title>assets/repository-tree.svg · 仓库文件树</title><g stroke-opacity=".5">
-<path d="M564 800q0 10 10 10h13" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 761q0 10 10 10h13" fill="none" stroke="#97431a" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="810" r="3.2" fill="#97431a"/>
-<text x="598" y="816" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">repository-tree.svg</text>
-<text x="990" y="816" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >仓库文件树</text>
+<circle cx="587" cy="771" r="3.2" fill="#97431a"/>
+<text x="598" y="777" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">repository-tree.svg</text>
+<text x="990" y="777" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >仓库文件树</text>
 </g>
-<path d="M512 872H564" fill="none" stroke="#275bb1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="512" cy="872" r="4" fill="#275bb1"/>
-<g transform="translate(546,857)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#275bb1" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#275bb1"/></g>
-<text x="592" y="878" fill="#275bb1" font-size="20" font-weight="700" text-anchor="start" >tools/</text>
-<text x="990" y="878" fill="#275bb1" font-size="16" font-weight="600" text-anchor="end" >复核工具 · 2</text>
+<path d="M512 846H564" fill="none" stroke="#275bb1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="512" cy="846" r="4" fill="#275bb1"/>
+<g transform="translate(546,831)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#275bb1" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#275bb1"/></g>
+<text x="592" y="852" fill="#275bb1" font-size="20" font-weight="700" text-anchor="start" >tools/</text>
+<text x="990" y="852" fill="#275bb1" font-size="16" font-weight="600" text-anchor="end" >复核工具 · 2</text>
 <g stroke-opacity=".5">
-<path d="M564 886V940" fill="none" stroke="#275bb1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 860V914" fill="none" stroke="#275bb1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g data-file="tools/audit.py"><title>tools/audit.py · 离线核算</title><g stroke-opacity=".5">
-<path d="M564 901q0 10 10 10h13" fill="none" stroke="#275bb1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 875q0 10 10 10h13" fill="none" stroke="#275bb1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="911" r="3.2" fill="#275bb1"/>
-<text x="598" y="917" fill="#275bb1" font-size="17" font-weight="700" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">audit.py</text>
-<text x="990" y="917" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >离线核算</text>
+<circle cx="587" cy="885" r="3.2" fill="#275bb1"/>
+<text x="598" y="891" fill="#275bb1" font-size="17" font-weight="700" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">audit.py</text>
+<text x="990" y="891" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >离线核算</text>
 </g>
 <g data-file="tools/compare.py"><title>tools/compare.py · 回放结果对照</title><g stroke-opacity=".5">
-<path d="M564 940q0 10 10 10h13" fill="none" stroke="#275bb1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 914q0 10 10 10h13" fill="none" stroke="#275bb1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="950" r="3.2" fill="#275bb1"/>
-<text x="598" y="956" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">compare.py</text>
-<text x="990" y="956" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >回放结果对照</text>
+<circle cx="587" cy="924" r="3.2" fill="#275bb1"/>
+<text x="598" y="930" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">compare.py</text>
+<text x="990" y="930" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >回放结果对照</text>
 </g>
-<path d="M512 1012H564" fill="none" stroke="#7450a1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="512" cy="1012" r="4" fill="#7450a1"/>
-<g transform="translate(546,997)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#7450a1" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#7450a1"/></g>
-<text x="592" y="1018" fill="#7450a1" font-size="20" font-weight="700" text-anchor="start" >licenses/</text>
-<text x="990" y="1018" fill="#7450a1" font-size="16" font-weight="600" text-anchor="end" >第三方许可 · 3</text>
+<path d="M512 999H564" fill="none" stroke="#7450a1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="512" cy="999" r="4" fill="#7450a1"/>
+<g transform="translate(546,984)"><path d="M1 4Q1 2 4 2H13L17 6H32Q35 6 35 9V26H1Z" fill="#7450a1" opacity=".56"/><rect x="5" y="8" width="26" height="10" rx="2" fill="white"/><rect x="1" y="11" width="34" height="17" rx="3" fill="#7450a1"/></g>
+<text x="592" y="1005" fill="#7450a1" font-size="20" font-weight="700" text-anchor="start" >licenses/</text>
+<text x="990" y="1005" fill="#7450a1" font-size="16" font-weight="600" text-anchor="end" >第三方许可 · 3</text>
 <g stroke-opacity=".5">
-<path d="M564 1026V1119" fill="none" stroke="#7450a1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 1013V1106" fill="none" stroke="#7450a1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g data-file="licenses/EfficientViM.txt"><title>licenses/EfficientViM.txt · 状态混合模块</title><g stroke-opacity=".5">
-<path d="M564 1041q0 10 10 10h13" fill="none" stroke="#7450a1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 1028q0 10 10 10h13" fill="none" stroke="#7450a1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="1051" r="3.2" fill="#7450a1"/>
-<text x="598" y="1057" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">EfficientViM.txt</text>
-<text x="990" y="1057" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >状态混合模块</text>
+<circle cx="587" cy="1038" r="3.2" fill="#7450a1"/>
+<text x="598" y="1044" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">EfficientViM.txt</text>
+<text x="990" y="1044" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >状态混合模块</text>
 </g>
 <g data-file="licenses/signal-dataset.txt"><title>licenses/signal-dataset.txt · 灯图数据集</title><g stroke-opacity=".5">
-<path d="M564 1080q0 10 10 10h13" fill="none" stroke="#7450a1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 1067q0 10 10 10h13" fill="none" stroke="#7450a1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="1090" r="3.2" fill="#7450a1"/>
-<text x="598" y="1096" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">signal-dataset.txt</text>
-<text x="990" y="1096" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >灯图数据集</text>
+<circle cx="587" cy="1077" r="3.2" fill="#7450a1"/>
+<text x="598" y="1083" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">signal-dataset.txt</text>
+<text x="990" y="1083" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >灯图数据集</text>
 </g>
 <g data-file="licenses/torchvision.txt"><title>licenses/torchvision.txt · 视觉骨干</title><g stroke-opacity=".5">
-<path d="M564 1119q0 10 10 10h13" fill="none" stroke="#7450a1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M564 1106q0 10 10 10h13" fill="none" stroke="#7450a1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<circle cx="587" cy="1129" r="3.2" fill="#7450a1"/>
-<text x="598" y="1135" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">torchvision.txt</text>
-<text x="990" y="1135" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >视觉骨干</text>
+<circle cx="587" cy="1116" r="3.2" fill="#7450a1"/>
+<text x="598" y="1122" fill="#223852" font-size="17" font-weight="400" text-anchor="start" font-family="SFMono-Regular, Menlo, Consolas, monospace">torchvision.txt</text>
+<text x="990" y="1122" fill="#465b71" font-size="16" font-weight="400" text-anchor="end" >视觉骨干</text>
 </g>
 <path d="M512 1191H564" fill="none" stroke="#425478" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="512" cy="1191" r="4" fill="#425478"/>
