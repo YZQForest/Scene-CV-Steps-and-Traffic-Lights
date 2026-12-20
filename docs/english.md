@@ -15,9 +15,13 @@ StepSignal extracts two independent observations from one RGB image. Three color
 
 These are task-specific combinations of existing ideas. [Method and references](method.md) describes the design assumptions and proposed ablations.
 
+### What the paired records show
+
+On the same 52 held-out stair images, the frozen heatmaps and the adjusted heatmaps are read at the same 0.45 threshold. Downstairs correct predictions rose from 8/15 to 12/15. Upstairs accuracy moved from 26/37 to 25/37, with three additional reversals. The 1,850-parameter correction head targets the positive region peak, the opposite direction peak and the 16 hardest background responses. These are paired observations from one trained model, not independent ablations of the losses. [Audit the saved predictions](results.md#stairs) or read the [design history](evolution.md).
+
 ## Reproduction
 
-Download [the v5.1.1 source archive](https://github.com/YZQForest/StepSignal/archive/refs/tags/v5.1.1.zip) or clone the repo. This tooling revision keeps the original v5.1 ONNX file. Run from the repository root with Python 3.12 in a virtual environment.
+Download [the v5.1.2 source archive](https://github.com/YZQForest/StepSignal/archive/refs/tags/v5.1.2.zip) or clone the repo. This tooling revision keeps the original v5.1 ONNX file. Run from the repository root with Python 3.12 in a virtual environment.
 
 ```bash
 python tools/audit.py

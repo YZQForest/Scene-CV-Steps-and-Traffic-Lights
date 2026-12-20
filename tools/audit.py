@@ -48,6 +48,33 @@ def auc(a, k):
     )
 
 
+def audit_stairs(split, predictions, readouts):
+    """Compare readouts on exactly the same stairs, including abstentions."""
+    stairs = {v["row"]: v for v in predictions if v["truth"] in (2, 3)}
+    for name in ("raw", "adjusted", "fused"):
+        counts = Counter()
+        for i, v in stairs.items():
+            decision = v["pred"] if name == "fused" else readouts[i][name]
+            require(decision in (0, 2, 3), "unexpected stair observation")
+            counts[v["truth"], decision] += 1
+        table = (
+            counts[2, 2],
+            counts[3, 3],
+            counts[2, 3],
+            counts[3, 2],
+            counts[2, 0] + counts[3, 0],
+        )
+        print(
+            split,
+            name,
+            "stairs: up %d, down %d, up as down %d, down as up %d, unknown %d" % table,
+        )
+    for i, v in sorted(stairs.items()):
+        raw, adj = readouts[i]["raw"], readouts[i]["adjusted"]
+        if raw != adj or adj != v["pred"]:
+            print(f"  row {i}, truth {v['truth']}: {raw} -> {adj} -> {v['pred']}")
+
+
 def main():
     for line in (ROOT / "SHA256SUMS").read_text().splitlines():
         h, p = line.split("  ", 1)
@@ -162,6 +189,17 @@ def main():
         cfg["thresholds"][name]
         for name in ("flat", "stairs_up", "stairs_down", "curb_up", "curb_down")
     ]
+    records = rows("results/stair_readouts.jsonl")
+    readouts = {v["row"]: v for v in records}
+    expected = {
+        i
+        for i, (split, tid) in terrain.items()
+        if split in ("val", "test") and tid in (2, 3)
+    }
+    require(
+        len(records) == len(readouts) == 103 and set(readouts) == expected,
+        "stair readout IDs",
+    )
     for split in ("val", "test"):
         pred = rows("results/" + split + ".jsonl")
         ids = {i for i, (s, t) in terrain.items() if s == split and t}
@@ -201,6 +239,7 @@ def main():
                 rejected - rejected_wrong,
             ),
         )
+        audit_stairs(split, pred, readouts)
         summary = bench["splits"][split]
         signals = [r for r in stage_b if r["split"] == split and r["has_signal"]]
         unique = {}
