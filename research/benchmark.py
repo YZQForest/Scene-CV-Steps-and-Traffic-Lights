@@ -9,6 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import onnxruntime as ort
+from cohort import verify_workspace
 from contract import check_signature, infer
 
 TERRAIN_NAMES = {
@@ -160,6 +161,12 @@ def eval_onnx_model(
         cpu_ms.append((time.perf_counter() - t0) * 1000.0)
 
     report = {
+        "runtime": {
+            "onnxruntime": ort.__version__,
+            "opencv": cv2.__version__,
+            "numpy": np.__version__,
+        },
+        "observations": {},
         "onnx_path": onnx_path.name,
         "onnx_bytes": onnx_path.stat().st_size,
         "onnx_sha256": sha256_file(onnx_path),
@@ -228,6 +235,11 @@ def eval_onnx_model(
                         }
                     )
 
+        report["observations"][sp] = {
+            "terrain": t_records,
+            "signal_crop_720p": s_crop_records,
+            "signal_full_720p": s_full_records,
+        }
         terrain_metrics = {}
         confusion = {}
         for tid in (1, 2, 3, 4, 5):
@@ -290,6 +302,7 @@ def eval_onnx_model(
     for tag, arr in stress_frames:
         s_o, t_o = infer(sess, arr)
         stress_res.append({"tag": tag, "signal": int(s_o[0]), "terrain": int(t_o[0])})
+    report["observations"]["stress"] = stress_res
     report["open_set_stress"] = {
         "n": len(stress_res),
         "terrain_unknown_ok": sum(x["terrain"] == 0 for x in stress_res),
@@ -314,25 +327,11 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
-    rows = [
-        json.loads(s)
-        for s in (args.data / "manifest_fused.jsonl").read_text().splitlines()
-    ]
-    for split, expected in [("val", (117, 161, 160)), ("test", (131, 125, 125))]:
-        sub = [r for r in rows if r["split"] == split]
-        if (
-            sum(r["has_terrain"] for r in sub),
-            sum(r["has_signal"] for r in sub),
-            len({r["full_image"] for r in sub if r["has_signal"]}),
-        ) != expected:
-            raise ValueError("Missing evaluation records")
-        for row in sub:
-            for key in ("image", "full_image"):
-                if key in row and not (args.data / row[key]).is_file():
-                    raise FileNotFoundError(row[key])
-    results = eval_onnx_model(
-        args.model, args.data, rows, build_stress_frames(args.data, rows)
-    )
+    rows = verify_workspace(args.data)
+    stress_frames = build_stress_frames(args.data, rows)
+    if len(stress_frames) != 36:
+        raise ValueError("Expected 36 stress frames")
+    results = eval_onnx_model(args.model, args.data, rows, stress_frames)
     if not results["contract_ok"]:
         raise RuntimeError("Contract mismatch")
     for split, expected in [("val", (117, 161, 160)), ("test", (131, 125, 125))]:

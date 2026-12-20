@@ -12,6 +12,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
+from cohort import verify_workspace
 from model import CLASSES, Detector
 from torch import nn
 from torch.nn import functional as F
@@ -955,6 +956,7 @@ if __name__ == "__main__":
         raise FileNotFoundError(args.base)
     import shutil
 
+    verify_workspace(args.data, training=True)
     args.out.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(
         args.data / "manifest_fused.jsonl", args.out / "manifest_fused.jsonl"

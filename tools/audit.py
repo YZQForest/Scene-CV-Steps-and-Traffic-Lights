@@ -1,12 +1,15 @@
 """Recompute published metrics from saved scores. Standard library only, no model."""
 
 import json
+import sys
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "research"))
+from cohort import public_index  # noqa: E402
 
 
 def rows(name):
@@ -56,8 +59,36 @@ def main():
         == sha256((ROOT / "models/stepsignal-v5.1.onnx").read_bytes()).hexdigest(),
         "ONNX identity",
     )
-    base = rows("data/sources.jsonl")
-    sel = rows("data/selection.jsonl")
+    base, sel, stage_a, stage_b = public_index()
+    require(len({r["asset"] for r in base}) == 1269, "duplicate archive member")
+    require(
+        Counter(r["split"] for r in stage_a) == {"train": 880, "val": 212, "test": 177},
+        "stage A counts",
+    )
+    for x in base:
+        x0, y0, w, h = x["crop"]
+        require(min(x0, y0) >= 0 and min(w, h) > 0, "crop bounds")
+        stairs = x["group"].startswith("stairs/")
+        require(stairs or x["group"].startswith("signals/"), "source group")
+        require(not stairs or len(x["boxes"]) > 0, "missing stair annotation")
+        for cls, a, b, c, d in x["boxes"]:
+            require(
+                cls in ((0, 1) if stairs else (2, 3))
+                and 0 <= a < c <= w
+                and 0 <= b < d <= h,
+                "invalid box or class",
+            )
+    require(len({r["image"] for r in stage_b}) == 1106, "duplicate stage B path")
+    require(
+        {x["source_row"] for x in sel if "source_row" in x}
+        == {
+            i
+            for i, x in enumerate(base)
+            if x["group"].startswith("stairs/") or x["split"] != "train"
+        },
+        "selection must contain every stair row and only evaluation signal windows",
+    )
+    print("Index OK: stage A 880/212/177, stage B 572/278/256 (train/val/test)")
     groups = {}
     hashes = {}
     for row in base:
@@ -79,6 +110,12 @@ def main():
             groups.setdefault(group, split) == split
             and hashes.setdefault(x["sha256"], split) == split,
             "split leakage",
+        )
+        entry = stage_b[i]
+        require(
+            (entry["split"], entry["terrain"], entry["source_sha256"])
+            == (split, tid, x["sha256"]),
+            "stage B row alignment",
         )
         terrain[i] = (split, tid)
     require(len(base) == 1269 and len(sel) == 1106, "dataset size")
@@ -130,12 +167,16 @@ def main():
         ids = {i for i, (s, t) in terrain.items() if s == split and t}
         require(len(pred) == len(ids) and {v["row"] for v in pred} == ids, "sample IDs")
         forced = 0
+        rejected_wrong = below_threshold = 0
         for v in pred:
             require(terrain[v["row"]] == (split, v["truth"]), "truth")
             a = v["scores"]
             hi, second = sorted(a, reverse=True)[:2]
             k = a.index(hi)
             forced += k + 1 == v["truth"]
+            if v["pred"] == 0:
+                rejected_wrong += k + 1 != v["truth"]
+                below_threshold += hi < limits[k]
             require(
                 v["pred"]
                 == (k + 1 if hi >= limits[k] and hi - second >= cfg["margin"] else 0),
@@ -149,10 +190,34 @@ def main():
             "saved scores: macro AUC %.6f, argmax %d/%d, accepted %d, correct %d"
             % (macro, forced, len(pred), decided, correct),
         )
+        rejected = len(pred) - decided
+        print(
+            split,
+            "saved-score abstentions: %d below threshold, %d margin only, rejected argmax %d wrong / %d correct"
+            % (
+                below_threshold,
+                rejected - below_threshold,
+                rejected_wrong,
+                rejected - rejected_wrong,
+            ),
+        )
         summary = bench["splits"][split]
+        signals = [r for r in stage_b if r["split"] == split and r["has_signal"]]
+        unique = {}
+        for r in signals:
+            unique.setdefault(r["full_image"], r)
         for kind in ("signal_crop_720p", "signal_full_720p"):
             lights = summary[kind]
             truth = lights["by_truth"]
+            selected = signals if kind == "signal_crop_720p" else unique.values()
+            counts = Counter(
+                ("none", "red", "green", "uncertain")[r["signal_truth"]]
+                for r in selected
+            )
+            require(
+                counts == {label: rec["n"] for label, rec in truth.items()},
+                "signal label or dedup mismatch",
+            )
             require(
                 sum(row["n"] for row in truth.values()) == lights["n"], "signal total"
             )
@@ -168,8 +233,29 @@ def main():
                     == truth[label]["pred_dist"].get("green", 0),
                     "false green",
                 )
+        full = summary["signal_full_720p"]
+        print(
+            split,
+            "signal windows",
+            len(signals),
+            "unique frames",
+            len(unique),
+            "green on red/empty",
+            full["false_green_on_red"],
+            full["false_green_on_none"],
+        )
         c = summary["terrain_confusion"]
-        for name, row in c.items():
+        labels = ("flat", "stairs_up", "stairs_down", "curb_up", "curb_down")
+        require(set(c) == set(labels), "class coverage")
+        for number, name in enumerate(labels, 1):
+            row = c[name]
+            cls = summary["terrain_per_class"][name]
+            require(
+                sum(terrain[i][1] == number for i in ids) == cls["n"]
+                and cls["correct"] == row.get(name, 0)
+                and cls["unknown"] == row.get("unknown", 0),
+                "terrain labels",
+            )
             require(
                 sum(row.values()) == summary["terrain_per_class"][name]["n"],
                 "terrain counts",
@@ -181,7 +267,12 @@ def main():
             split,
             "ONNX matrix: correct %d/%d, when decided %d/%d" % (ok, n, ok, accepted),
         )
-        require(n == len(ids), "ONNX cohort")
+        require(n == len(ids) == summary["terrain_total"], "ONNX cohort")
+        print(
+            split,
+            "ONNX coverage %.2f%%, accuracy %.2f%%, conditional accuracy %.2f%%"
+            % (100 * accepted / n, 100 * ok / n, 100 * ok / accepted),
+        )
         if split == "test":
             require(
                 (forced, correct, decided, ok, accepted) == (87, 77, 97, 77, 95)

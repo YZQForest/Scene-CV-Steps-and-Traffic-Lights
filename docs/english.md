@@ -6,16 +6,28 @@ StepSignal extracts two independent observations from one RGB image. Three color
 
 **Research use only. Never infer permission to cross or walk from these predictions.** The model does not associate lights with crossings, measure heights or certify clear ground.
 
-From the repository root, using Python 3.12 in a virtual environment:
+## What this project contributes
+
+- **Scale selection inside the graph.** Each of three image bands supplies one color peak. Only the full-frame view contributes to terrain decisions.
+- **Bounded stair correction.** Stage B freezes the detector. It adds up to ±0.85 to the two stair logits and leaves the light channels intact.
+- **Directional context.** A far-minus-near feature complements pooled regions. Curb labels come from semantic masks, with RGB alone at inference.
+- **Abstention.** Flat ground is learned explicitly. Scores below the class threshold or a top-two gap below 0.11 yield unknown.
+
+These are task-specific combinations of existing ideas. [Method and references](method.md) describes the design assumptions and proposed ablations.
+
+## Reproduction
+
+Download [the v5.1.1 source archive](https://github.com/YZQForest/StepSignal/archive/refs/tags/v5.1.1.zip) or clone the repo. This tooling revision keeps the original v5.1 ONNX file. Run from the repository root with Python 3.12 in a virtual environment.
 
 ```bash
+python tools/audit.py
 python -m pip install -r requirements.txt
 python stepsignal.py --smoke
+# Optional, supply your own image
 python stepsignal.py street.jpg
-python tools/audit.py
 ```
 
-The CLI handles RGB conversion and aspect-preserving padding. For direct inference use ONNX Runtime with `image` uint8 NHWC [1,720,1280,3] RGB in [0,255]. Two int64 [1] outputs follow.
+The offline audit uses only standard Python and archived data. Replaying on actual images requires downloading the external datasets. Black and white smoke inputs should both return (0, 0). The CLI handles RGB conversion and aspect-preserving padding. For direct inference use ONNX Runtime with `image` uint8 NHWC [1,720,1280,3] RGB in [0,255]. Two int64 [1] outputs follow.
 
 | Value | signal | terrain |
 |---|---|---|

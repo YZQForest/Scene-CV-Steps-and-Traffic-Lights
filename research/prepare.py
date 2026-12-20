@@ -11,29 +11,31 @@ from urllib.request import urlopen
 
 import cv2
 import numpy as np
+from cohort import public_index, verify_workspace
 from weak_labels import SANPO_BASE_URL, classify_sanpo_mask
-
-DATA = Path(__file__).resolve().parents[1] / "data"
-
-
-def rows(path):
-    return [json.loads(s) for s in path.read_text(encoding="utf8").splitlines()]
 
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def fetch(url, path):
+def fetch(url, path, expected=None):
+    def valid(raw):
+        return raw.startswith(b"\x89PNG\r\n\x1a\n") and (
+            expected is None or digest(raw) == expected
+        )
+
     if path.is_file():
-        return path.read_bytes()
+        raw = path.read_bytes()
+        if valid(raw):
+            return raw
     path.parent.mkdir(exist_ok=True, parents=True)
     for retry in range(4):
         try:
             with urlopen(url, timeout=45) as stream:
                 raw = stream.read(32 * 1024 * 1024)
-            if not raw.startswith(b"\x89PNG\r\n\x1a\n"):
-                raise ValueError("Invalid PNG: " + url)
+            if not valid(raw):
+                raise ValueError("Invalid PNG or source hash: " + url)
             tmp = path.with_suffix(".part")
             tmp.write_bytes(raw)
             tmp.replace(path)
@@ -70,7 +72,11 @@ def collect_sanpo(r, cache, verify_masks):
 
     def load(kind):
         key = part + kind + "/" + frame
-        return fetch(SANPO_BASE_URL + "/sanpo-real/" + key, cache / key)
+        return fetch(
+            SANPO_BASE_URL + "/sanpo-real/" + key,
+            cache / key,
+            r["sha256"] if kind == "video_frames" else None,
+        )
 
     b = load("video_frames")
     if digest(b) != r["sha256"]:
@@ -94,70 +100,23 @@ def main():
     )
     args = ap.parse_args()
     cv2.setNumThreads(1)
-    src = rows(DATA / "sources.jsonl")
-    choose = rows(DATA / "selection.jsonl")
-    if len(src) != 1269 or len(choose) != 1106:
-        raise ValueError("Index count")
+    src, choose, items, all_fused = public_index()
+    fused = [
+        (entry, record)
+        for entry, record in zip(all_fused, choose)
+        if not args.evaluation_only or entry["split"] != "train"
+    ]
     root = args.out
     if root.exists():
         raise FileExistsError("Choose a new output directory")
-    items = []
-    for i, r in enumerate(src):
-        if r["split"] not in ("train", "val", "test"):
-            raise ValueError("Split")
-        items.append(
-            dict(
-                image=f"{r['split']}/{i:04d}.jpg",
-                group=r["group"],
-                split=r["split"],
-                boxes=r["boxes"],
-                source_sha256=r["sha256"],
+    for name in ("stair.zip", "yes.zip"):
+        path = args.archives / name
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        if not zipfile.is_zipfile(path):
+            raise ValueError(
+                f"{path} is not a ZIP. Check the dataset version and whether the download returned a login page."
             )
-        )
-    fused = []
-    groups = {}
-    seen = {}
-    for i, r in enumerate(choose):
-        if "source_row" in r:
-            j = r["source_row"]
-            x = items[j]
-            lamp = x["group"].startswith("signals/")
-            entry = dict(
-                x,
-                source="yes_signal_regression" if lamp else "mendeley_stairs_v2",
-                stair_reference=not lamp,
-                has_terrain=not lamp,
-                has_signal=lamp,
-                terrain=0 if lamp else int(x["boxes"][0][0]) + 2,
-            )
-            if lamp:
-                labels = {int(box[0]) for box in x["boxes"]}
-                entry.update(
-                    full_image=f"frames/{x['source_sha256']}.jpg",
-                    signal_truth={
-                        frozenset(): 0,
-                        frozenset([2]): 1,
-                        frozenset([3]): 2,
-                    }.get(frozenset(labels), 3),
-                )
-        else:
-            entry = dict(
-                image=f"sanpo/{i:04d}.jpg",
-                source="google_sanpo_real/" + r["camera"],
-                split=r["split"],
-                group="sanpo/" + r["session"],
-                source_sha256=r["sha256"],
-                has_terrain=True,
-                has_signal=False,
-                terrain=r["terrain"],
-                stair_reference=False,
-                boxes=[],
-            )
-        for key, lookup in [("group", groups), ("source_sha256", seen)]:
-            if lookup.setdefault(entry[key], entry["split"]) != entry["split"]:
-                raise ValueError("Split leakage")
-        if not args.evaluation_only or entry["split"] != "train":
-            fused.append((entry, r))
     root.mkdir(parents=True)
     with (
         zipfile.ZipFile(args.archives / "stair.zip") as stairs,
@@ -168,7 +127,12 @@ def main():
                 continue
             lamp = r["group"].startswith("signals/")
             archive = signals if lamp else stairs
-            info = archive.getinfo(r["asset"])
+            try:
+                info = archive.getinfo(r["asset"])
+            except KeyError as error:
+                raise ValueError(
+                    f"{archive.filename}: missing {r['asset']}. Use the original archive paths."
+                ) from error
             if info.file_size > 32 * 1024 * 1024:
                 raise ValueError("Member size")
             raw = archive.read(info)
@@ -198,6 +162,7 @@ def main():
     if not args.evaluation_only:
         emit("manifest.jsonl", items)
     emit("manifest_fused.jsonl", [v for v, _ in fused])
+    verify_workspace(root, training=not args.evaluation_only)
     print("Stage B records", len(fused), "directory", root)
 
 

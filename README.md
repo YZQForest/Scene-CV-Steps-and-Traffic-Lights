@@ -1,16 +1,29 @@
 # StepSignal
 
 [![ONNX smoke](https://github.com/YZQForest/StepSignal/actions/workflows/smoke.yml/badge.svg)](https://github.com/YZQForest/StepSignal/actions/workflows/smoke.yml)
-[English](docs/english.md) · [下载 v5.1 ONNX](https://github.com/YZQForest/StepSignal/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [方法与公式](docs/method.md) · [复现指南](docs/reproduce.md) · [结果与局限](docs/results.md)
+[English](docs/english.md) · [核心创新点](#核心创新点) · [下载 v5.1 ONNX](https://github.com/YZQForest/StepSignal/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [方法与公式](docs/method.md) · [复现指南](docs/reproduce.md) · [结果与局限](docs/results.md)
 
-**一张街景图，两个独立的观测值。** StepSignal 同时识别行人信号灯颜色和前方地形。交付物是一个 5,671,770 字节的 ONNX 文件，包含候选窗口选择、特征提取、融合与拒判。调用方只需准备一张 RGB 图像。
+**一张街景图，两个分别判定的观测值。** StepSignal 同时识别行人信号灯颜色和前方地形。交付物是一个 5,671,770 字节的 ONNX 文件，包含候选窗口选择、特征提取、融合与拒判。调用方只需准备一张 RGB 图像。
 
 > [!WARNING]
 > 本项目用于视觉研究和演示。绿灯只表示画面中的颜色证据，不能确定灯头对应哪条人行道。平地类别不能证明路径安全。**禁止据此发出过街或行走指令。**
 
-## 为什么把两个任务放进同一张图
+## 核心创新点
 
-小信号灯在整图缩放时容易消失，楼梯和路缘却需要周围地面来判断方向。StepSignal 为两种尺度保留不同视野，再让它们共用一套特征提取参数。
+一盏很远的行人灯需要放大来看。判断路缘是向上还是向下，又要看清边缘两侧的地面。StepSignal 把这两种需求放在同一张计算图里，**灯色结合整图与局部，地形只用整图**。
+
+| 要解决的问题 | StepSignal 的做法 | 读代码时看哪里 |
+|---|---|---|
+| 整图缩小后，远处灯头可能只剩几个像素 | **分区选窗**。在原图左、中、右三个区域各找一个颜色峰值，各取一个 192 × 192 窗口。整图和三个局部窗口共用一套检测器参数。明确红绿同时出现时输出冲突。 | [四视图构造和投票](research/export.py#L32) |
+| 加强楼梯方向识别时，怎样保留原来的灯色能力 | **有界热图修正**。冻结检测器，对上下楼两个通道分别加上最多 ±0.85 的 logit 修正。灯色读取原始通道，地形分类损失不反传到修正头。 | [JointFusedV5](research/train.py#L350) |
+| 同一条横向边缘可能是上路缘，也可能是下路缘 | **近远带方向差分**。在整图特征上分别汇总脚前和前方区域，保留两者及“远减近”的差值。训练时用语义掩码推断路缘朝向，推理时只需 RGB。 | [地形头](research/train.py#L302) · [弱标签规则](research/weak_labels.py#L32) |
+| 看不见楼梯时，如何避免直接报平地 | **地形证据与拒判**。平地有自己的训练样本。强高差证据会压低平地分数，类别分数不足或前两名相差不到 0.11 时返回未知。训练中对反向错判加重惩罚。 | [融合](research/train.py#L395) · [损失](research/train.py#L503) · [阈值](results/recipe.json) |
+
+**用一条公开记录看懂拒判。** [训练侧测试记录第 64 行](results/test.jsonl#L64)中，平地得分 0.59307，上路缘得分 0.55679。平地超过了本类阈值 0.52，却只领先 0.03628，系统返回未知。这张图的代理标签恰好是平地。[拒判的收益与代价](docs/results.md#abstention)可以直接从保存的分数复算。
+
+本项目的**创新主张限于上述组合与实现**。MobileNetV3、中心热图检测和隐状态混合均有研究先例，StateMixer 借鉴 EfficientViM，未实现标准 Mamba。[方法与文献](docs/method.md)列出具体差异。现有结果评价整个系统，尚无逐项消融支持单项增益或首创性结论。
+
+## 一张图如何得到两个输出
 
 ```mermaid
 flowchart LR
@@ -25,34 +38,65 @@ flowchart LR
     G --> I["terrain"]
 ```
 
-本项目的设计贡献集中在三处。
+一次 ONNX 调用内部处理四个视图，不能按一次单视图的开销估计性能。地形结果取批次中的整图位置。
 
-- **把选窗放进 ONNX。** 每个水平位置区间只取一个候选，避免三个窗口都挤在同一处高亮物体上。一次会话调用内部有四个视图。
-- **保留原灯色分支，单独修正楼梯方向。** 冻结检测器，在上、下楼热图上增加有界残差，再用脚前与前方特征之差补充方向信息。
-- **把平地作为有监督类别。** 对楼梯与路缘的反向错误加权。证据弱或前两名太接近时返回未知，避免将未检出直接解释为平地。
+## 第一次使用，选一条路径
 
-[方法说明](docs/method.md) 区分已有模块、具体改动与仍待消融的假设。StateMixer 借鉴 EfficientViM 的隐状态混合思路，未实现标准 Mamba。
+| 目的 | 还需要什么 | 能核对什么 |
+|---|---|---|
+| [离线核算](docs/reproduce.md#offline) | 仅 Python 标准库，不用 GPU 或图片 | 样本划分、28 轮选模、已存分数、混淆矩阵 |
+| [运行冻结权重](#quickstart) | Python 3.12 和推理依赖 | 黑白图预期值，也可输入自己的照片 |
+| [原图回放](docs/reproduce.md#replay) | 两份第三方 ZIP、SANPO 原图、CPU 推理依赖 | 逐图重新推理并对照历史汇总 |
+| [两阶段重训](docs/reproduce.md#train) | 完整数据、ImageNet 初始化、Linux CUDA | 按公开配方生成新候选，未验证能重得相同权重 |
 
-## 运行
+仓库直接包含 [v5.1 权重](models/stepsignal-v5.1.onnx)、训练代码和索引。**只用仓库即可核算已存记录。重新测量图像表现仍须从原发布方获取图片。** 无需访问作者的私有文件。
 
-建议使用独立的 Python 3.12 环境。Windows 与 Linux 均可使用下列命令。
+<a id="quickstart"></a>
+## 从零开始
+
+下载[当前源码 ZIP](https://github.com/YZQForest/StepSignal/archive/refs/heads/main.zip) 解压后，进入含有 `stepsignal.py` 的目录。使用 Git 的读者可执行以下两行。
 
 ```bash
 git clone https://github.com/YZQForest/StepSignal.git
 cd StepSignal
-python -m pip install -r requirements.txt
-python stepsignal.py --smoke
-python stepsignal.py street.jpg
 ```
 
-最后一行将 `street.jpg` 换成自己的图片。命令行工具会等比缩放、补灰边、检查权重摘要，输出 JSON。Python 调用时可复用会话。
+先运行 `python3.12 tools/audit.py` 核算记录，Windows 使用 `py -3.12 tools/audit.py`。预期看到选中第 28 轮，测试集最终图正确 77/131、已作答正确 77/95。接着使用 Python 3.12 创建独立环境，以下命令不依赖激活脚本。
+
+**Linux**
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python stepsignal.py --smoke
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe stepsignal.py --smoke
+```
+
+两张合成图的预期输出如下，最后一行另打印模型摘要和运行库版本。[查看双系统检查记录](https://github.com/YZQForest/StepSignal/actions/runs/50603167429)
+
+```text
+RGB 0: signal=0 terrain=0
+RGB 255: signal=0 terrain=0
+```
+
+要看自己的图片，把命令末尾的 `--smoke` 替换为实际图片路径，如 `"street.jpg"`。仓库不附街景照片。命令行输出 JSON，包含 `signal`、`terrain` 和两个标签名。程序会等比缩放、补灰边、检查权重摘要。Python 调用时可复用会话。
 
 ```python
 import cv2
 from stepsignal import StepSignal
 
 model = StepSignal()
-rgb = cv2.cvtColor(cv2.imread("street.jpg"), cv2.COLOR_BGR2RGB)
+bgr = cv2.imread("street.jpg")  # 改成你的图片路径
+if bgr is None:
+    raise ValueError("图片不存在或无法解码")
+rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
 signal, terrain = model.predict(rgb)
 print(signal, terrain)
 ```
@@ -81,12 +125,6 @@ print(signal, terrain)
 | 原图红灯 / 绿灯召回 | 36 / 52 · 43 / 65 | 沿用局部窗口的代理标签 |
 
 验证原图中有 1 张标红、6 张标空的图被报绿。测试集相应计数为零，仍不足以证明真实街景中没有误绿。[完整混淆矩阵和评估口径](docs/results.md)
-
-## 三条复现路径
-
-1. **仅核对记录**。运行 `python tools/audit.py`，只需标准库。可校验文件摘要、划分、28 轮选模、逐样本分数及混淆矩阵。
-2. **回放发布的 ONNX**。按[数据准备步骤](docs/reproduce.md)下载原数据，运行 `research/benchmark.py` 对照存档。
-3. **从公开来源重建训练**。按[两阶段训练说明](docs/reproduce.md#train)运行。重训会另存候选模型，原始中间检查点未发布，无法保证逐字节一致。
 
 ## 授权
 
