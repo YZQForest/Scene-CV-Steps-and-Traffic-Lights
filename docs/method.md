@@ -10,7 +10,7 @@
 
 ### 既有方法与项目改动
 
-| 已有思路 | StepSignal 中的选择 | 限制 |
+| 已有思路 | Scene CV 中的选择 | 限制 |
 |---|---|---|
 | [MobileNetV3](https://arxiv.org/abs/1905.02244) 与 [EfficientViM](https://github.com/mlvlab/EfficientViM) | 轻量卷积骨干加两级隐状态混合，四个视图共用参数 | 权重共享仍需计算四个视图 |
 | [Objects as Points](https://arxiv.org/abs/1904.07850) 和 [DIoU](https://arxiv.org/abs/1911.08287) | 类别加权的软热图监督，DIoU 只作用于楼梯正中心。阶段 B 沿用检测热图，引入有界修正和反方向峰值负项 | 空间证据太弱时，上下文不能单独触发楼梯 |

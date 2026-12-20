@@ -1,8 +1,8 @@
-# StepSignal v5.1
+# Scene CV – Steps and Traffic Lights
 
-[中文](../README.md) · [Single-file ONNX](https://github.com/YZQForest/StepSignal/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [Reproduction commands](reproduce.md) · [Licenses](../THIRD_PARTY.md)
+[中文](../README.md) · [Single-file ONNX](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [Reproduction commands](reproduce.md) · [Licenses](../THIRD_PARTY.md)
 
-StepSignal extracts two independent observations from one RGB image. Three color-guided crops preserve small pedestrian lights. A full-frame view retains terrain context. All four views run through a shared detector in one ONNX call. A bounded logit correction and near/far pooled features target stair and curb direction. The decision layer can abstain. No component has been isolated in a controlled ablation here.
+Scene CV extracts two independent observations from one RGB image. Three color-guided crops preserve small pedestrian lights. A full-frame view retains terrain context. All four views run through a shared detector in one ONNX call. A bounded logit correction and near/far pooled features target stair and curb direction. The decision layer can abstain. No component has been isolated in a controlled ablation here.
 
 **Research use only. Never infer permission to cross or walk from these predictions.** The model does not associate lights with crossings, measure heights or certify clear ground.
 
@@ -21,7 +21,7 @@ On the same 52 held-out stair images, the frozen heatmaps and the adjusted heatm
 
 ## Reproduction
 
-Download [the v5.1.2 source archive](https://github.com/YZQForest/StepSignal/archive/refs/tags/v5.1.2.zip) or clone the repo. This tooling revision keeps the original v5.1 ONNX file. Run from the repository root with Python 3.12 in a virtual environment.
+Download [the v5.1.3 source archive](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/tags/v5.1.3.zip) or clone the repo. The project was previously called StepSignal. The Python API and the original v5.1 ONNX filename and bytes are unchanged. Run from the repository root with Python 3.12 in a virtual environment.
 
 ```bash
 python tools/audit.py

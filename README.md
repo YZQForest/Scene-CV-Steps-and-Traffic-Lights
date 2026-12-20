@@ -1,11 +1,11 @@
-# StepSignal
+# Scene CV – Steps and Traffic Lights
 
-[![ONNX smoke](https://github.com/YZQForest/StepSignal/actions/workflows/smoke.yml/badge.svg)](https://github.com/YZQForest/StepSignal/actions/workflows/smoke.yml)
-[English](docs/english.md) · [核心创新点](#核心创新点) · [下载 v5.1 ONNX](https://github.com/YZQForest/StepSignal/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [方法与公式](docs/method.md) · [复现指南](docs/reproduce.md) · [结果与局限](docs/results.md)
+[![ONNX smoke](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/workflows/smoke.yml/badge.svg)](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/workflows/smoke.yml)
+[English](docs/english.md) · [核心创新点](#核心创新点) · [下载 v5.1 ONNX](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/releases/download/v5.1.0/stepsignal-v5.1.onnx) · [方法与公式](docs/method.md) · [复现指南](docs/reproduce.md) · [结果与局限](docs/results.md)
 
 **单目街景中的行人灯色识别与地形方向判断** · 720p RGB 输入 · 单文件 ONNX · 5.41 MiB
 
-StepSignal 研究一个尺度与方向同时变化的问题。识别远处的行人灯，需要保留只有几像素的颜色细节。判断脚前的路缘是向上还是向下，需要知道边缘两侧分别是什么地面，以及哪一侧更靠近行人。我们将这两种判断建立在同一套视觉特征上，分别输出 `signal` 和 `terrain`，两项均可独立拒判。
+Scene CV 研究一个尺度与方向同时变化的问题。识别远处的行人灯，需要保留只有几像素的颜色细节。判断脚前的路缘是向上还是向下，需要知道边缘两侧分别是什么地面，以及哪一侧更靠近行人。我们将这两种判断建立在同一套视觉特征上，分别输出 `signal` 和 `terrain`，两项均可独立拒判。
 
 > [!WARNING]
 > 仅用于研究与演示。模型无法判断灯头对应哪条人行道，也不测量真实高差。绿灯和平地输出均不能作为通行指令。
@@ -76,11 +76,13 @@ flowchart LR
 <a id="quickstart"></a>
 ## 从零开始
 
-下载[当前源码 ZIP](https://github.com/YZQForest/StepSignal/archive/refs/heads/main.zip) 解压后，进入含有 `stepsignal.py` 的目录。使用 Git 的读者可执行以下两行。
+项目原名为 StepSignal。为兼容已有调用，Python 模块 `stepsignal`、类名 `StepSignal` 和权重文件名 `stepsignal-v5.1.onnx` 保持不变。
+
+下载[当前源码 ZIP](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/heads/main.zip) 解压后，进入含有 `stepsignal.py` 的目录。使用 Git 的读者可执行以下两行。
 
 ```bash
-git clone https://github.com/YZQForest/StepSignal.git
-cd StepSignal
+git clone https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights.git
+cd Scene-CV-Steps-and-Traffic-Lights
 ```
 
 先运行 `python3.12 tools/audit.py` 核算记录，Windows 使用 `py -3.12 tools/audit.py`。预期看到选中第 28 轮，测试集最终图正确 77/131、已作答正确 77/95。接着使用 Python 3.12 创建独立环境，以下命令不依赖激活脚本。
@@ -101,7 +103,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe stepsignal.py --smoke
 ```
 
-两张合成图的预期输出如下，最后一行另打印模型摘要和运行库版本。[查看双系统检查记录](https://github.com/YZQForest/StepSignal/actions/runs/50603167429)
+两张合成图的预期输出如下，最后一行另打印模型摘要和运行库版本。[查看双系统检查记录](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/runs/50603167429)
 
 ```text
 RGB 0: signal=0 terrain=0

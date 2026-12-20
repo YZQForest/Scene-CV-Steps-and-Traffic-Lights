@@ -1,12 +1,12 @@
 # Attribution and terms
 
-## StepSignal
+## Scene CV – Steps and Traffic Lights
 
 [MIT](LICENSE) covers original code and documentation. The released ONNX model, original index design, derived labels and evaluation records are offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) to the extent the contributors hold rights in them. Preserve all applicable upstream terms. No third-party license is replaced. No raw dataset images, original archives or separate pretrained checkpoints are included.
 
 Suggested attribution for reuse of the model and derived material:
 
-> StepSignal v5.1, YZQForest and contributors, https://github.com/YZQForest/StepSignal, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. See THIRD_PARTY.md for source credits.
+> Scene CV – Steps and Traffic Lights v5.1, YZQForest and contributors, https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. See THIRD_PARTY.md for source credits.
 
 Indicate your changes when redistributing modified material. Retain the applicable dataset credits below when reusing annotations or indices.
 

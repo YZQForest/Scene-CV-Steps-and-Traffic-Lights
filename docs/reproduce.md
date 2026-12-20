@@ -17,13 +17,13 @@
 以下命令使用 Linux shell 和 Python 3.12。Windows 推理见[快速开始](../README.md#quickstart)。从 ZIP 解压的读者可直接进入包含 `stepsignal.py` 的根目录，从 `python3.12 tools/audit.py` 开始。所有脚本都从根目录按文件路径调用。
 
 ```bash
-git clone --branch v5.1.2 https://github.com/YZQForest/StepSignal.git
-cd StepSignal
+git clone --branch v5.1.3 https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights.git
+cd Scene-CV-Steps-and-Traffic-Lights
 git rev-parse HEAD
 python3.12 tools/audit.py
 ```
 
-`v5.1.2` 固定本次复现工具与说明。它和原始 `v5.1.0` 使用相同的模型文件。请记录代码提交号和模型 SHA-256，两者承担不同的版本标识作用。下载[本次源码 ZIP](https://github.com/YZQForest/StepSignal/archive/refs/tags/v5.1.2.zip)也能得到相同的文件。
+`v5.1.3` 固定更名后的源码、复现工具与说明。它和原始 `v5.1.0` 使用相同的模型文件。请记录代码提交号和模型 SHA-256，两者承担不同的版本标识作用。下载[本次源码 ZIP](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/tags/v5.1.3.zip)也能得到相同的文件。
 
 核算工具只用标准库。它检查 [SHA256SUMS](../SHA256SUMS)，调用与数据准备共用的[清单构建逻辑](../research/cohort.py)，校验基础图像框、两个阶段的划分、原图去重、历史排序和整数混淆矩阵。另外会联合 [103 条楼梯判向记录](results.md#stairs) 核算修正前后发生的方向变化。保存的地形分数可重新计算 AUC、阈值和分差。关键行应为
 
