@@ -139,11 +139,11 @@ cd Scene-CV-Steps-and-Traffic-Lights
 git rev-parse HEAD
 ```
 
-如需固定实验代码，可在克隆时加 `--branch v5.1.3`，或直接下载[该标签的源码](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/tags/v5.1.3.zip)。记录源码提交号和 [ONNX 摘要](SHA256SUMS)。该标签与 v5.1.0 的模型字节相同。
+如需固定实验代码、论文和目录树，可在克隆时加 `--branch v5.1.4`，或直接下载[v5.1.4 源码 ZIP](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/archive/refs/tags/v5.1.4.zip)。记录源码提交号和 [ONNX 摘要](SHA256SUMS)。该标签与 v5.1.0 的模型字节相同。
 
 在 Linux 运行 `python3.12 tools/audit.py`，Windows 运行 `py -3.12 tools/audit.py`。
 
-核算工具只用标准库。它检查 [SHA256SUMS](SHA256SUMS)，调用与数据准备共用的[清单构建逻辑](research/cohort.py)，校验基础图像框、两个阶段的划分、原图去重、历史排序和整数混淆矩阵。另外会联合 [103 条楼梯判向记录](results/stair_readouts.jsonl) 核算修正前后发生的方向变化。保存的地形分数可用于重新计算 AUC 并核对阈值和分差。关键行应为
+核算工具只用标准库。它会核对 README 结果表、论文与目录树的文件入口。它检查 [SHA256SUMS](SHA256SUMS)，调用与数据准备共用的[清单构建逻辑](research/cohort.py)，校验基础图像框、两个阶段的划分、原图去重、历史排序和整数混淆矩阵。另外会联合 [103 条楼梯判向记录](results/stair_readouts.jsonl) 核算修正前后发生的方向变化。保存的地形分数可用于重新计算 AUC 并核对阈值和分差。关键行应为
 
 ```text
 Index OK: stage A 880/212/177, stage B 572/278/256 (train/val/test)
@@ -156,6 +156,8 @@ test ONNX matrix: correct 77/131, when decided 77/95
 
 <a id="quickstart"></a>
 ### 2. 运行正式权重
+
+项目更名为 Scene CV 后，保留了入口文件名 `stepsignal.py` 和权重路径 `models/stepsignal-v5.1.onnx`，以兼容已有调用接口和已发布的文件摘要。
 
 仅核算历史数据可跳过本节。使用 Python 3.12 创建隔离环境，黑白图检查只验证模型加载、接口与两个合成输入。
 
@@ -177,7 +179,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe stepsignal.py --smoke
 ```
 
-两张合成图的预期输出如下，最后一行另打印模型摘要和运行库版本。[查看双系统检查记录](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/runs/50603167429)
+两张合成图的预期输出如下，最后一行另打印模型摘要和运行库版本。[查看双系统检查记录](https://github.com/YZQForest/Scene-CV-Steps-and-Traffic-Lights/actions/workflows/smoke.yml)
 
 ```text
 RGB 0: signal=0 terrain=0

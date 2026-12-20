@@ -75,6 +75,38 @@ def audit_stairs(split, predictions, readouts):
             print(f"  row {i}, truth {v['truth']}: {raw} -> {adj} -> {v['pred']}")
 
 
+def audit_readme(summary, total, accepted, correct):
+    readme = (ROOT / "README.md").read_text(encoding="utf8")
+    for path in ("docs/scene-cv.pdf", "assets/repository-tree.svg"):
+        require(f"]({path})" in readme and (ROOT / path).is_file(), path)
+    table = {}
+    for line in readme.splitlines():
+        if line.startswith("|"):
+            cells = [cell.strip() for cell in line.split("|")]
+            if len(cells) >= 4:
+                table[cells[1]] = cells[2].replace(" ", "")
+
+    def ratio(a, b):
+        return f"{a}/{b}={100 * a / b:.2f}%"
+
+    def pair(classes, first, second):
+        return "·".join(f"{v['correct']}/{v['n']}" for v in (classes[first], classes[second]))
+
+    terrain = summary["terrain_per_class"]
+    lights = summary["signal_full_720p"]["by_truth"]
+    expected = {
+        "地形全样本正确率": ratio(correct, total),
+        "地形作答覆盖率": ratio(accepted, total),
+        "地形已作答正确率": ratio(correct, accepted),
+        "上楼 / 下楼正确数": pair(terrain, "stairs_up", "stairs_down"),
+        "上路缘 / 下路缘正确数": pair(terrain, "curb_up", "curb_down"),
+        "原图红灯 / 绿灯召回": pair(lights, "red", "green"),
+    }
+    for label, value in expected.items():
+        require(table.get(label) == value, f"README {label}: expected {value}")
+    print("README results and document links OK")
+
+
 def main():
     for line in (ROOT / "SHA256SUMS").read_text().splitlines():
         h, p = line.split("  ", 1)
@@ -313,6 +345,7 @@ def main():
             % (100 * accepted / n, 100 * ok / n, 100 * ok / accepted),
         )
         if split == "test":
+            audit_readme(summary, n, accepted, ok)
             require(
                 (forced, correct, decided, ok, accepted) == (87, 77, 97, 77, 95)
                 and round(macro, 4) == 0.8657,
